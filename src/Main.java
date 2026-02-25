@@ -1,13 +1,20 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+import entities.Product;
+import services.ProductService;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+
+void main() {
+    List<Product> list = new ArrayList<>();
+
+    list.add(new Product("TV",900.00));
+    list.add(new Product("Smartphone",1500.00));
+    list.add(new Product("Tablet",1200.00));
+    list.add(new Product("Notebook", 3000.00));
+    list.add(new Product("Mouse", 50.00));
+    list.add(new Product("Monitor", 500.00));
+    list.add(new Product("Headset", 76.00));
+
+    ProductService ps = new ProductService();
+    double sum = ps.filteredSum(list, p->p.getName().charAt(0)=='T');
+    IO.println("Sum = "+ String.format("%.2f",sum));
+
 }
